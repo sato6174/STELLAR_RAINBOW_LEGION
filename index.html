@@ -246,6 +246,16 @@ button.gb{background:linear-gradient(135deg,#ffd24a,#ff8a00);color:#2a1a00;font-
 .cf.w{background:radial-gradient(circle at 35% 30%,#fff3b0,#d99a00 60%,#6b4300);color:#5a3500;border-color:#fff0a8;box-shadow:0 0 40px #ffc53d}.cf.l{transform:rotateY(180deg);background:radial-gradient(circle at 35% 30%,#b58cff,#4a0d6e 60%,#14001f);color:#ffb3c6;border-color:#ff2a5f;box-shadow:0 0 40px #8b00ff}
 .cr{font-weight:900;font-size:clamp(34px,11vw,64px);animation:cr .5s 2.45s both}.cr small{display:block;font-size:16px}.cr.w{color:#ffd24a;text-shadow:0 0 24px #ff9d00}.cr.l{color:#ff5a7a;text-shadow:0 0 24px #8b00ff}@keyframes cr{from{opacity:0;scale:2.4}}
 .pvv{position:relative;display:block;width:100%;max-width:720px;aspect-ratio:16/9;margin:10px auto;overflow:hidden;border:2px solid #ffd24a;border-radius:12px;box-shadow:0 0 24px #ffd24a66;background:#000}
+.shelf{max-width:520px;margin:12px auto;padding:10px 10px 0;background:linear-gradient(#3a2412,#24150a);border:8px solid #5a3a1c;border-radius:8px;box-shadow:inset 0 0 30px #000a,0 10px 30px #000a}
+.shelf .row{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:90px;border-bottom:12px solid #6b4522;margin-bottom:10px}.shelf .row.main{height:250px;gap:6px}
+.dsp{width:18px;flex:none;border-radius:3px 3px 0 0;box-shadow:inset 0 8px 0 #0004,inset 0 -14px 0 #ffd24a33}
+.shelf .spine{width:64px;height:96%;flex:none;padding:0;border-radius:6px 6px 0 0;border:0;border-block:6px double #ffd97a;color:#ffe9a8;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px #ffd24a77}.spine span{writing-mode:vertical-rl;font:900 22px serif;letter-spacing:.2em;text-shadow:0 2px 3px #000}
+.book{position:relative;display:flex;max-width:760px;height:66vh;min-height:380px;margin:8px auto;padding:0;perspective:1800px;border:7px solid var(--bc);border-radius:10px;background:var(--bc);box-shadow:0 12px 30px #000b}
+.book .pg{box-sizing:border-box;width:50%;height:100%;overflow-y:auto;overflow-x:hidden;padding:10px 9px;background:#f3e7cc;color:#2a1c0e;text-align:left;font-size:12px;line-height:1.55}.pg.L{box-shadow:inset -18px 0 22px -14px #0007}.pg.R{box-shadow:inset 18px 0 22px -14px #0007}
+.pg .im{display:block;width:100%;height:auto;aspect-ratio:1;margin:0;border-radius:6px;background-size:cover;background-position:center}.pg .im.ctn{background-size:contain;background-repeat:no-repeat}.pg h2{font-size:15px;margin:2px 0;line-height:1.35}.pg h3{font-size:13px;margin:8px 0 3px;border-bottom:1px solid #8a6a3a;color:#6a3d10}.pg p{margin:3px 0}.pg .sub{opacity:.7}.pg .pr{display:inline-block;margin-top:6px;padding:0 8px;border-radius:4px;background:#2a1c0e;color:#ffd97a;font-weight:900}.skn2{font-size:15px;font-weight:900}.story{font-family:serif}
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:3;transform-style:preserve-3d;transition:transform .65s ease-in-out}.leaf.nx{left:50%;transform-origin:left center}.leaf.pv2{left:0;transform-origin:right center}
+.book .leaf .pg{position:absolute;inset:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.leaf .bk2{transform:rotateY(180deg)}
+.bnav{display:flex;justify-content:center;align-items:center;gap:18px}
 </style></head><body><main>
 <h2 style="margin:4px 0"><span class="lg-t sm">✦ 星虹のレギオン ✦</span> <button onclick="showHome()" style="font-size:12px;padding:4px 8px">🏠ホーム</button></h2>
 <div class="bar"><span id="rt"></span><span class="hp" id="hp"></span><span class="mp" id="mp"></span><span class="gd" id="gd"></span><span id="cc" style="color:#cfe"></span><span id="sp" style="color:#ffd24a"></span></div>
@@ -332,7 +342,77 @@ function pvStart(box){clearTimeout(pvTm);const root=box.attachShadow({mode:"open
  (function next(){if(!box.isConnected||!box.offsetParent&&n)return;st.style.transform=`scale(${box.clientWidth/1280})`;const[d,h]=PVSC[n++%PVSC.length];st.innerHTML=h;pvTm=setTimeout(next,d*1000)})()}
 function showHome(){setForm(0);document.body.classList.remove("last");$("ov").className="";$("md").className="";const h=$("home");h.className="on";
  const lt=(c,k,i)=>`<div class="lt ${c.r}" ${k&&c.id=="u0"?'id="u0t"':""} onclick="det(${k},${i})">${im(k?c.p:c.a,c.f)}<span>${c.n}</span>${k?`<button class="skb" onclick="event.stopPropagation();skd(${i})">スキル</button>`:""}${k&&c.id=="u0"?`<button class="skb" onclick="event.stopPropagation();bkForm()">形態変化</button>`:""}</div>`;
- h.innerHTML=`<div class="logo"><div class="im em2 k_seikou"></div><div class="lg-s">STELLAR RAINBOW</div><div class="lg-t">星虹のレギオン</div><div class="lg-s">— L E G I O N —</div><div class="lg-l"></div></div><p><button onclick="showBook()" style="background:#7a4cff">📖 賢者の書（ルールブック）</button></p><div class="pvv"></div><h3>ステージ選択</h3><div class="gate">${gt("⚔️ 通常バトル","5ラウンド・ガチャで強化","boss","showDiff()","#6aa8ff")}${gt("🌲 樹海","5ラウンド・ラスボス常磐熊","tokiwa","showDiff(1)","#4be08a")}${gt("🐉 龍の系譜","無料80連からボス3連戦","b2","showDiff(0,1)","#c77dff")}${gt("🌑 終焉","10ターン×3ラウンド・全エネミー総出","b3","showDiff(0,1,1)","#ff5a6e")}</div><h3>カード図鑑（タップで拡大）</h3><div class="grid">${srt(CARDS,"r").map(([c,i])=>lt(c,0,i)).join("")}</div><h3>仲間（同じ仲間を複数編成すると効果が重なる）</h3><div class="grid">${srt(CH,"r").map(([c,i])=>lt(c,1,i)).join("")}</div><h3>敵図鑑（タップで詳細）</h3><div class="grid">${srt(edex(),"rc").map(([e,i])=>`<div class="lt ${e.rc}" onclick="detE(${i})">${im(e.k,e.f,e.ctn?"ctn":"")}<span>${e.n}</span></div>`).join("")}</div>`;const pv=h.querySelector&&h.querySelector(".pvv");if(pv)pvStart(pv)}
+ h.innerHTML=`<div class="logo"><div class="im em2 k_seikou"></div><div class="lg-s">STELLAR RAINBOW</div><div class="lg-t">星虹のレギオン</div><div class="lg-s">— L E G I O N —</div><div class="lg-l"></div></div><p><button onclick="showBook()" style="background:#7a4cff">📖 賢者の書（ルールブック）</button></p><div class="pvv"></div><h3>ステージ選択</h3><div class="gate">${gt("⚔️ 通常バトル","5ラウンド・ガチャで強化","boss","showDiff()","#6aa8ff")}${gt("🌲 樹海","5ラウンド・ラスボス常磐熊","tokiwa","showDiff(1)","#4be08a")}${gt("🐉 龍の系譜","無料80連からボス3連戦","b2","showDiff(0,1)","#c77dff")}${gt("🌑 終焉","10ターン×3ラウンド・全エネミー総出","b3","showDiff(0,1,1)","#ff5a6e")}</div><h3>図鑑</h3><div class="gate" style="grid-template-columns:1fr">${gt("📚 本棚","カード・キャラクター・エネミーの本","seikou","showShelf()","#d9a45b")}</div>`;const pv=h.querySelector&&h.querySelector(".pvv");if(pv)pvStart(pv)}
+const STORY={
+c0:"蒼い炎を左目に宿す若き将校。星が堕ちた夜、部隊でただ一人生き残った。今も仲間の数だけ炎を燃やし、戦場の先頭に立つ。",
+c3:"守れなかった日の記憶が、炎を盾へと変えた。覚醒したノアは退くことを知らない。背後に誰かがいる限り、その蒼は消えない。",
+c1:"黒猫の耳飾りをつけた流浪の剣士。群れることを嫌うが、報酬の焼き魚には弱い。刃を重ねるほど、眠れる獣の力が目を覚ます。",
+c2:"紅の外套をまとう指揮官。冷静な采配で軍勢の息を整える。ノアとは士官学校の同期で、口げんかの勝敗を今も数えている。",
+c4:"月のない夜にだけ開く城の姫。手にした魔法を次の夜へ残す術を知る。虹の光に憧れながら、闇の中で皆の帰りを待っている。",
+c5:"黄金の瞳は失われた宝のありかを映す。三つの夜を越えるたび、彼女はどこからか黄金の短劔を見つけてくる。出どころは秘密。",
+c6:"裂けた虹を繕う儀式に選ばれた巫女。一度きりの命を、誰のために使うかは自分で決めると誓った。その祈りは死の淵にも届く。",
+u0:"天界で最も澄んだ祈りを持つ大聖女。傷ついた者を見過ごせない。だが他人の痛みを引き受けるたび、翼の内側に影が積もっていく。",
+u0d:"受け止め続けた痛みがあふれた時、聖女は笑った。祈るのをやめ、運命を硬貨に委ねる。その無邪気さは、かつての優しさと同じ顔をしている。",
+u1:"虹の砕けた欠片を剣に鍛えた姫騎士。裂けた空をもう一度つなぐために旅をする。彼女が剣を振るうと、一瞬だけ虹が架かる。",
+u2:"世界の終わりと始まりを見届ける光の翼。何かを残すには、何かを手放さねばならないと知っている。長い階段の先で、次の原初を待つ。"};
+const CSTORY={
+"火花":"見習いが最初に覚える小さな火。頼りなく見えても、長い夜を越えた軍勢は皆、この一粒から始まった。",
+"斬撃":"名もなき剣士たちが磨き続けた基本の一振り。飾りのない刃ほど、土壇場で迷わない。",
+"小盾":"木と鉄を継ぎ合わせた手作りの盾。傷の数だけ、持ち主が帰ってきた証がある。",
+"ポーション":"旅の薬師が道端の草で煎じた回復薬。苦さに顔をしかめる元気が出れば、効いている。",
+"魔力の欠片":"砕けた星の小さな破片。握ると指先が青く光り、失った魔力がわずかに戻る。",
+"火球":"詠唱を一節だけ伸ばした炎の術。放つ前に笑う術師ほど、よく燃やすという。",
+"強斬":"踏み込みに全体重を乗せる剣技。二の太刀を捨てる覚悟が、刃を重くする。",
+"鉄盾":"王都の鍛冶場で打たれた兵士の盾。裏側には、待つ人の名を刻むのが習わしだ。",
+"上ポーション":"聖堂の泉水で仕上げた上等な薬。淡く光る瓶は、決戦の朝まで大切にしまわれる。",
+"魔力の雫":"月夜にだけ葉先に宿る雫。一滴で、かすれた呪文がもう一度声を取り戻す。",
+"業火(全体)":"禁書の頁から呼び出された大火。敵も影も区別なく呑み込み、灰の上に静けさを残す。",
+"紅蓮の一閃":"炎をまとわせた抜き打ちの奥義。赤い線が走ったと気づく頃には、もう鞘に収まっている。",
+"星虹魔術":"七つの輪が重なる時にだけ開く大魔術。裂ける前の空の記憶を、ひととき呼び戻す。",
+"ハートブレイク":"自らの心を削って放つ呪い。痛みを知る者ほど深く刺さるため、使い手は多くを語らない。",
+"魔灰の粉":"燃え尽きた魔導書の灰。撒いた者の術を濃くするが、吸い込んだ言葉は二度と戻らない。",
+"魔喰之焔":"魔力ではなく仲間との絆を薪にする黒い焔。手にした者は、まず誰の顔も見られなくなる。",
+"パイルバンカー":"龍の鱗を貫くために造られた杭打ち機。設計者は完成の日、耳栓を忘れたことを悔やんだ。",
+"黄金の短劔":"失われた王朝の守り刀。黄金の瞳だけが眠る場所を見つけられ、集うほど互いに輝きを増す。",
+"影の兵":"裂けた虹から最初に這い出た兵。命じる者がいなくなった今も、行軍だけは止めない。",
+"蒼炎の亡霊":"帰る場所を忘れた魂が青く燃えている。灯りを見ると、つい近寄ってきてしまう。",
+"紅の幻影":"戦場に残った怒りが人の形を借りたもの。斬っても、どこか誰かに似ている。",
+"歪んだ人形":"捨てられた玩具に影が入り込んだ。遊び相手を探しているだけだが、加減を知らない。",
+"黒猫の影":"主とはぐれた影だけの猫。なぜかクロエを見かけると、動きが一瞬止まる。",
+"虚ろな視線":"誰のものでもない目が、こちらを見ている。目をそらした者から順に狙われる。",
+"亡霊の将校":"敗れた軍の指揮官のなれの果て。部下の名を呼びながら、今も隊列を整えようとする。",
+"暗黒将軍":"かつて虹を守っていた最強の武人。光に裏切られたと信じ、その刃はどんな守りも通り抜ける。",
+"星虹龍":"空の虹そのものが怒りで龍となった。星を堕とした夜の記憶を抱え、終わらない光を吐き続ける。",
+"光七龍":"七色の力を一身に集めた古い龍。裁きを下すのは、世界をまだ見捨てていないからだという。",
+"紫壊龍":"触れたものの形を壊す紫の龍。守りを固めるほど、面白がって爪を立てる。",
+"黒亜龍":"群れを持たず、気まぐれに空から降る黒い龍。出会って生き残った者は、幸運を一生分使ったと言われる。",
+"トレント":"森の古木が目を覚ました姿。森を荒らす者には厳しいが、仲間の傷はそっと癒やす。",
+"赫焔猩々":"火山のふもとから樹海へ迷い込んだ大猿。札の匂いを好み、見つけると燃やして喜ぶ。",
+"風牙虎":"風そのものを踏んで走る虎。姿が揺れたら、もうそこにはいない。",
+"雷爪虎":"雷雲を寝床にする虎。一撃は鎧の内側まで届き、遅れて雷鳴がやって来る。",
+"常磐熊":"樹海を千年見守る主。大地の命を借りて立ち上がり、森が眠るまで倒れようとしない。",
+"天照陽":"太陽のかけらが気まぐれに姿を持ったもの。長くは地上に留まれず、去り際の熱がすべてを焼く。"};
+let LB={t:0,p:0,busy:false};
+const BOOKS=[["カード","#7a2233"],["キャラクター","#1f3d7a"],["エネミー","#2c5a34"]];
+function showShelf(){setForm(0);const h=$("home");h.className="on";const deco=n=>Array.from({length:n},(_,i)=>`<i class="dsp" style="height:${60+(i*37)%35}%;background:hsl(${(i*67)%360},35%,${24+(i%3)*7}%)"></i>`).join("");
+ h.innerHTML=`<div class="ttl" style="margin-top:12px">本棚</div><div class="shelf"><div class="row">${deco(11)}</div><div class="row main">${deco(1)}${BOOKS.map((b,i)=>`<button class="spine" style="background:linear-gradient(90deg,#0006,${b[1]} 25%,${b[1]} 75%,#0008)" onclick="openBook(${i})"><span>${b[0]}</span></button>`).join("")}${deco(2)}</div><div class="row">${deco(12)}</div></div><p><button onclick="showHome()">← ホームへ</button></p>`;h.scrollTop=0}
+const bkList=()=>LB.t==0?srt(CARDS,"r"):LB.t==1?srt(CH,"r"):srt(edex(),"rc");
+function pages(p){const[c,i]=bkList()[p],top=(k,f,r,n,sub,cls)=>`${im(k,f,cls||"")}<div class="pr ${r}">${r}</div><h2>${n}</h2><p class="sub">${sub}</p>`;
+ if(LB.t==0)return[top(c.a,c.f,c.r,c.n,"カード")+`<h3>基本性能</h3><p>・種類：${TI[c.t]||""}</p><p>・消費MP：${c.mp||"なし"}</p><p>・入手：${c.t=="gd"?"黄金の瞳 ツムギの能力のみ":"ガチャ"}</p>`,
+  `<h3>効果</h3><p>${cd(c)}</p><h3>物語</h3><p class="story">${CSTORY[c.n]||""}</p>`];
+ if(LB.t==1){const s=SK[c.id],dark=c.id=="u0"&&c.s=="daten";return[top(c.s,c.f,c.r,c.n,"仲間")+`<h3>基本性能</h3>${c.d.split("／").filter(x=>!x.startsWith("スキル")).map(x=>`<p>・${x}</p>`).join("")}${c.id=="u0"?`<button onclick="bkForm2()">形態変化</button>`:""}`,
+  `<h3>スキル</h3>${s?`<p class="skn2">「${s.n}」</p><p>消費SP ${s.sp}</p><p>${s.d}</p>`:"<p>SPを使うスキルはありません。</p>"}<h3>物語</h3><p class="story">${STORY[dark?"u0d":c.id]||""}</p>`]}
+ const L=c.L||[],base=x=>/^(出現：|出現率|HP：|攻撃力：|攻撃タイプ|撃破|通常バトルの難易度|9・10)/.test(x),li=a=>a.map(x=>`<p>・${x}</p>`).join("");
+ return[top(c.k,c.f,c.rc,c.n,c.ty||"",c.ctn?"ctn":"")+`<h3>基本性能</h3>${li(L.filter(base))}`,
+  `<h3>能力</h3>${li(L.filter(x=>!base(x)))||"<p>特殊な能力はありません。</p>"}<h3>物語</h3><p class="story">${CSTORY[c.n]||""}</p>`]}
+function openBook(t,p){LB={t,p:p||0,busy:false};const h=$("home");h.className="on";if(window.SND)SND.play("page");
+ h.innerHTML=`<div class="ttl" style="margin-top:8px;font-size:22px">${BOOKS[t][0]}の書</div><div class="book" style="--bc:${BOOKS[t][1]}"><div class="pg L"></div><div class="pg R"></div></div><div class="bnav"><button onclick="turn(-1)">◀ 前</button><span id="pno"></span><button onclick="turn(1)">次 ▶</button></div><p><button onclick="showShelf()">📚 本棚へ戻る</button></p>`;
+ const b=h.querySelector(".book");let x=null;b.ontouchstart=e=>x=e.touches[0].clientX;b.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)turn(d<0?1:-1)};fill();h.scrollTop=0}
+function fill(){const h=$("home"),[l,r]=pages(LB.p);h.querySelector(".pg.L").innerHTML=l;h.querySelector(".pg.R").innerHTML=r;$("pno").textContent=`${LB.p+1} / ${bkList().length}`}
+function turn(d){const n=LB.p+d;if(LB.busy||n<0||n>=bkList().length)return;LB.busy=true;const b=$("home").querySelector(".book"),L=b.querySelector(".pg.L"),R=b.querySelector(".pg.R"),[l,r]=pages(n),lf=document.createElement("div");
+ lf.className="leaf "+(d>0?"nx":"pv2");lf.innerHTML=`<div class="pg ${d>0?"R":"L"} fr">${d>0?R.innerHTML:L.innerHTML}</div><div class="pg ${d>0?"L":"R"} bk2">${d>0?l:r}</div>`;b.appendChild(lf);(d>0?R:L).innerHTML=d>0?r:l;if(window.SND)SND.play("page");
+ lf.offsetWidth;lf.style.transform=`rotateY(${d>0?-180:180}deg)`;const cur=LB;setTimeout(()=>{if(LB!==cur||!b.isConnected)return;LB.p=n;LB.busy=false;lf.remove();fill()},680)}
+function bkForm2(){setForm(!FORM);fill()}
 function showBook(){const h=$("home");h.className="on";
  const B=[["🎯 ゲームの目的","ガチャで集めたカードと仲間を使って敵を倒し、生き残るカード風の防衛ゲームです。HPが0になるとゲームオーバー（生贄の巫女 カクの復活を除く）。ホーム画面から「通常バトル」「樹海」「龍の系譜」「終焉」を選びます。"],
  ["🕳️ 難易度ABYSS","全モードで選べます。編成は1体まで／出現する敵の数が2倍／敵のHP・攻撃力1.5倍／1ターンのカード使用は5枚まで／回復（MPの自然回復、復活、ラウンド間の回復を含む）は半分。"],
@@ -620,4 +700,60 @@ function doPull(n,tk){if(tk==2){if(!(S.tu>0))return;S.tu--}else if(tk==3){if(S.m
  function go(){clearTimeout(tm);tms.forEach(clearTimeout);o.onclick=null;const s=steps[i++];s();if(s!==pack&&s!==show)o.onclick=go}
  go()}
 showHome();
+</script>
+<script>
+(()=>{
+let C,M,BG,SE,cur="",bus,step=0,next=0,muted=false,NB;
+const hz=m=>440*2**((m-69)/12);
+function voice(out,t,f,d,type,v,to,att,lp){const o=C.createOscillator(),g=C.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(att||.008));g.gain.exponentialRampToValueAtTime(.0008,t+d);let n=o;if(lp){const q=C.createBiquadFilter();q.type="lowpass";q.frequency.value=lp;o.connect(q);n=q}n.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)}
+function noise(out,t,d,v,type,f,to){const s=C.createBufferSource(),q=C.createBiquadFilter(),g=C.createGain();s.buffer=NB;s.loop=true;q.type=type;q.frequency.setValueAtTime(f,t);if(to)q.frequency.exponentialRampToValueAtTime(to,t+d);
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(q);q.connect(g);g.connect(out);s.start(t);s.stop(t+d+.05)}
+const kick=(t,v)=>voice(bus,t,140,.18,"sine",v,42),snare=(t,v)=>{noise(bus,t,.16,v,"highpass",1500);voice(bus,t,190,.09,"triangle",v*.7,120)},hat=(t,v)=>noise(bus,t,.045,v,"highpass",7500);
+const n=(t,m,d,type,v,att,lp)=>voice(bus,t,hz(m),d,type,v,0,att,lp);
+// 各曲はオリジナル。c=コード進行、mel=8分音符の旋律（0は休符）
+const TR={
+ home:{bpm:72,c:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],mel:[76,0,0,72,0,0,74,0, 71,0,0,0,67,0,0,0, 69,0,0,72,0,0,77,0, 76,0,74,0,72,0,0,0],
+  play(t,s,c,b,m){if(s==0){c.forEach(x=>n(t,x,b*4,"triangle",.045,.6));n(t,c[0]-12,b*3.8,"sine",.13,.1)}if(s%2==0)n(t,c[[0,1,2,3,2,1,2,3][s/2%8]]+12,b*.9,"sine",.045);if(m)n(t,m,b*1.6,"sine",.08,.03)}},
+ gacha:{bpm:100,c:[[62,66,69,73],[59,62,66,69],[55,59,62,66],[57,61,64,67]],mel:[81,0,85,0,86,0,85,81, 78,0,0,81,0,0,83,0, 83,0,86,0,90,0,86,83, 85,0,83,0,81,0,0,0],
+  play(t,s,c,b,m){if(s==0){c.forEach(x=>n(t,x,b*4,"triangle",.038,.3));n(t,c[0]-24,b*1.8,"triangle",.14)}if(s==8)n(t,c[0]-24,b*1.8,"triangle",.11);n(t,c[s%4]+(s%8<4?12:24),b*.5,"sine",.028);
+   if(s%8==0)kick(t,.2);if(s%4==2)hat(t,.035);if(s==12)noise(bus,t,.2,.03,"highpass",5000);if(m){n(t,m,b*1.2,"sine",.065);n(t,m+12,b*.6,"sine",.02)}}},
+ battle:{bpm:140,c:[[50,53,57],[46,50,53],[48,52,55],[45,49,52]],mel:[74,0,0,74,77,0,76,0, 74,0,70,0,0,0,72,0, 76,0,0,76,79,0,77,0, 76,0,73,0,69,0,73,0],
+  play(t,s,c,b,m){if(s%2==0)n(t,c[0]-12+(s%8==6?12:0),b*.45,"sawtooth",.11,0,600);n(t,c[[0,1,2,1][s%4]]+12,b*.2,"square",.022,0,2200);if(s%4==0)kick(t,.3);if(s%8==4)snare(t,.14);if(s%2==0)hat(t,s%4?.06:.03);
+   if(s==0)c.forEach(x=>n(t,x,b*4,"sawtooth",.018,.2,1200));if(m)n(t,m,b*.9,"sawtooth",.045,.02,3000)}},
+ boss:{bpm:168,c:[[48,51,55],[44,48,51],[41,44,48],[43,47,50]],mel:[84,0,83,84,0,0,87,0, 80,0,79,80,0,0,84,0, 77,80,84,0,89,0,87,0, 86,0,83,0,79,83,86,89],
+  play(t,s,c,b,m){n(t,c[0]-12+(s%4==3?1:0),b*.22,"sawtooth",.1,0,750);if(s%4==0||s==10||s==7)kick(t,.34);if(s%8==4)snare(t,.17);hat(t,s%2?.028:.055);if(s>=14)snare(t,.08);
+   if(s==0||s==6||s==11)c.forEach(x=>{n(t,x+12,b*.55,"sawtooth",.035,.01,2600);n(t,x+12.12,b*.55,"sawtooth",.025,.01,2600)});if(s%2==0)n(t,c[0]+36+(s%4?6:7),b*.15,"square",.012);if(m)n(t,m,b*.7,"square",.035,.01,3500)}}};
+function setTrack(k){if(k==cur)return;const t=C.currentTime;if(bus){const o=bus;o.gain.setValueAtTime(o.gain.value,t);o.gain.linearRampToValueAtTime(0,t+.6);setTimeout(()=>o.disconnect(),900)}
+ cur=k;bus=null;if(!TR[k])return;bus=C.createGain();bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(1,t+.8);bus.connect(BG);step=0;next=t+.08}
+function scene(){const h=document.getElementById("home"),o=document.getElementById("ov");if(h.classList.contains("on"))return"home";
+ if(o.classList.contains("on"))return typeof S!="undefined"&&S&&S.over?"":"gacha";return typeof S!="undefined"&&S&&!S.over?(S.en.some(e=>e.b)?"boss":"battle"):"home"}
+function tick(){if(!C||C.state!="running")return;setTrack(scene());if(!bus)return;const T=TR[cur],beat=60/T.bpm,st=beat/4;if(next<C.currentTime)next=C.currentTime+.05;
+ while(next<C.currentTime+.35){const bar=step/16|0;T.play(next,step%16,T.c[bar%4],beat,step%2?0:T.mel[(step/2)%T.mel.length]);next+=st;step++}}
+// 効果音
+const v=(f,d,type,vol,to,dl)=>voice(SE,C.currentTime+(dl||0),f,d,type,vol,to,.005),z=(d,vol,type,f,to,dl)=>noise(SE,C.currentTime+(dl||0),d,vol,type,f,to),arp=(a,gap,d,vol,type)=>a.forEach((m,i)=>v(hz(m),d,type||"sine",vol,0,i*gap));
+const SFX={page:()=>{z(.35,.3,"bandpass",900,4500);z(.12,.2,"highpass",2500,0,.28)},tap:()=>v(880,.05,"triangle",.12,1320),slash:()=>z(.18,.4,"bandpass",5000,700),hit:()=>{z(.2,.35,"lowpass",900,150);v(150,.2,"sine",.45,50)},
+ fire:()=>{z(.6,.45,"lowpass",300,2600);v(90,.5,"sawtooth",.15,40)},heal:()=>arp([72,76,79,84],.07,.4,.16),shield:()=>{v(520,.4,"square",.08,500);v(1040,.5,"sine",.16)},
+ dark:()=>{v(220,.8,"sawtooth",.2,40);z(.7,.25,"lowpass",800,80)},holy:()=>{arp([72,79,84,88,91],.09,.9,.13);z(1.2,.08,"highpass",6000)},roar:()=>{v(130,1,"sawtooth",.3,45);z(1,.3,"bandpass",500,120)},
+ boom:()=>{v(110,1.1,"sine",.6,28);z(1,.5,"lowpass",2500,60)},white:()=>{z(.9,.35,"highpass",400,7000);v(200,.9,"sawtooth",.1,1600)},
+ R:()=>arp([72,79],.08,.3,.18),SR:()=>arp([72,76,79],.08,.4,.2),SSR:()=>arp([72,76,79,84,88],.08,.6,.18,"triangle"),UR:()=>{arp([60,67,72,76,79,84,88,91],.07,1,.16,"triangle");v(65,1.4,"sine",.4,40);z(1.6,.12,"highpass",5000)},
+ coin:()=>{for(let i=0;i<14;i++)v(i%2?2100:2600,.08,"triangle",.12,0,i*i*.012)},win:()=>arp([67,72,76,79,76,84],.14,.7,.2,"triangle"),lose:()=>arp([67,63,60,55,48],.25,.9,.2,"triangle")};
+let last={};function play(k){if(!C||C.state!="running"||muted)return;const t=C.currentTime;if(t-(last[k]||0)<.07)return;last[k]=t;SFX[k]()}
+const MAP={slash:"slash",cr:"slash",pile:"hit",hb:"hit",p7:"hit",inf:"fire",fire:"fire",tenrui:"boom",finale:"boom",roar:"roar",heal:"heal",mpheal:"heal",shield:"shield",rb:"shield",revive:"holy",holy:"holy",arcana:"holy",eye:"dark",black:"dark",purple:"dark",ash:"dark",devour:"dark",charge:"white"};
+const _fx=fx;fx=function(t,r,d){setTimeout(()=>play(MAP[t]||"hit"),d||0);return _fx.apply(this,arguments)};
+const _dm=dmgP;dmgP=function(x){if(x>0)play("hit");return _dm.apply(this,arguments)};
+const _end=end;end=function(t){play(String(t).includes("ゲームオーバー")?"lose":"win");return _end.apply(this,arguments)};
+new MutationObserver(ms=>{for(const m of ms)for(const e of m.addedNodes){if(e.nodeType!=1)continue;const q=s=>e.matches(s)?e:e.querySelector(s);let x;
+ if(q(".white"))play("white");if(x=q(".rar"))play(x.textContent.trim());if(q(".gcd"))play("slash");if(q(".xc")){play("boom");setTimeout(()=>play("UR"),2850)}if(q(".dt")){play("dark");setTimeout(()=>play("boom"),1300);setTimeout(()=>play("roar"),3200)}
+ if(q(".coin")){play("coin");setTimeout(()=>play(q(".cr.w")?"win":"lose"),2450)}}}).observe(document.body,{childList:true,subtree:true});
+const btn=document.createElement("button");btn.textContent="🔊";btn.setAttribute("aria-label","サウンドのオン・オフ");btn.style.cssText="position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:99;width:42px;height:42px;padding:0;border-radius:50%;opacity:.8";document.body.appendChild(btn);
+btn.onclick=e=>{e.stopPropagation();muted=!muted;btn.textContent=muted?"🔇":"🔊";if(M)M.gain.value=muted?0:.8};
+let AN;function unlock(){if(!C){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;C=new A;M=C.createGain();M.gain.value=muted?0:.8;const cp=C.createDynamicsCompressor();AN=C.createAnalyser();M.connect(cp);cp.connect(AN);AN.connect(C.destination);
+  BG=C.createGain();BG.gain.value=.55;SE=C.createGain();SE.gain.value=.8;BG.connect(M);SE.connect(M);NB=C.createBuffer(1,C.sampleRate,C.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;setInterval(tick,90)}
+ if(C.state!="running")C.resume()}
+["pointerdown","touchend","keydown"].forEach(k=>document.addEventListener(k,unlock,true));
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button,.gt,.th,.hand>*,.lt"))play("tap")},true);
+document.addEventListener("visibilitychange",()=>{if(C)document.hidden?C.suspend():C.resume()});
+window.SND={play,track:()=>cur,level(){if(!AN)return 0;const a=new Float32Array(AN.fftSize);AN.getFloatTimeDomainData(a);return +Math.max(...a.map(Math.abs)).toFixed(3)}};
+})();
 </script></body></html>
